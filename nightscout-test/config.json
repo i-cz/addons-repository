@@ -1,13 +1,13 @@
 {
   "name": "Nightscout Test",
-  "version": "15.0.2-3",
+  "version": "15.0.9-1",
   "slug": "nightscout_test",
   "description": "Nightscout acts as a web-based CGM (Continuous Glucose Montinor) to allow multiple caregivers to remotely view a patients glucose data in realtime.",
   "url": "https://github.com/i-cz/addon-nightscout",
   "arch": [
     "aarch64"
   ],
-  "webui": "[PROTO:ssl]://[HOST]:[PORT:5424]",
+  "webui": "[PROTO:ssl]://[HOST]:[PORT:5423]",
   "startup": "services",
   "init": "false",
   "boot": "auto",
@@ -17,7 +17,7 @@
     "5423/tcp": 5426
   },
   "ports_description": {
-    "5426/tcp": "Nightscout frontend"
+    "5423/tcp": "Nightscout frontend"
   },
   "map": [
     "ssl",
@@ -32,6 +32,7 @@
     "mongodb_uri": "mongodb://127.0.0.1:27017/admin",
     "auth_default_roles": "readable",
     "theme": "colors",
+    "display_units": "mmol",
     "import_config_url": "",
     "connect_source": "",
     "connect_link_up_username": "",
@@ -81,6 +82,7 @@
     "connect_glooko_timezone_offset": "str",
     "auth_default_roles": "list(admin|denied|status-only|readable|careportal|devicestatus-upload|activity)?",
     "theme": "list(default|colors|colorblindfriendly)",
+    "display_units": "list(mmol|mg/dl)?",
     "import_config_url": "str?",
     "plugins": [
       "str"
